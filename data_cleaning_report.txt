@@ -1,0 +1,22 @@
+DATA ANALYTICS INTERNSHIP
+WEEK 1 – TASK 2
+DATA CLEANING AND STANDARDISATION REPORT
+
+1. Created a copy of the original dataset.
+
+2. Checked missing values and handled them using median for numerical columns and mode for text columns.
+
+3. Checked duplicate records and removed duplicates.
+
+4. Standardised column names into lowercase with underscores.
+
+5. Checked and converted important columns into numeric data types.
+
+6. Checked outliers using the IQR method.
+
+7. Saved the cleaned dataset as:
+cleaned_construction_dataset.xlsx
+
+CONCLUSION:
+The dataset was cleaned and standardised.
+The cleaned dataset is ready for further data analysis.

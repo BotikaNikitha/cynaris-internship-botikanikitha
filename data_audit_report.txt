@@ -1,0 +1,80 @@
+DATA AUDIT REPORT
+=================
+Total Rows: 150
+Total Columns: 40
+Missing Values: 30
+Duplicate Records: 0
+
+Data Types:
+project_id                                     str
+data_origin                                    str
+region                                         str
+project_type                                   str
+delivery_method                                str
+contract_type                                  str
+planned_start_date                  datetime64[us]
+planned_duration_days                        int64
+planned_finish_date                 datetime64[us]
+planned_budget_inr                           int64
+floor_area_sqm                               int64
+floors                                       int64
+complexity_score_1_to_5                      int64
+site_access_score_1_to_5                     int64
+site_ground_risk_1_to_5                      int64
+design_maturity_pct                        float64
+estimate_uncertainty_pct                   float64
+material_price_risk_1_to_5                 float64
+planned_material_share_pct                 float64
+planned_labor_share_pct                    float64
+planned_equipment_share_pct                float64
+contingency_pct                            float64
+contractor_experience_years                  int64
+contractor_prior_performance_pct             int64
+supplier_count_at_start                      int64
+procurement_lead_time_days                 float64
+labor_availability_pct                     float64
+planned_peak_crew_size                       int64
+permit_readiness_pct                         int64
+baseline_material_inflation_pct            float64
+preconstruction_survey_complete                str
+planned_weather_buffer_days                  int64
+actual_finish_date                  datetime64[us]
+actual_duration_days                         int64
+schedule_variance_days                       int64
+change_orders_after_start                    int64
+rework_pct_at_close                        float64
+actual_cost_inr                              int64
+cost_variance_inr                            int64
+cost_overrun_pct                           float64
+
+Potential Outliers:
+planned_duration_days               0
+planned_budget_inr                  0
+floor_area_sqm                      0
+floors                              0
+complexity_score_1_to_5             0
+site_access_score_1_to_5            0
+site_ground_risk_1_to_5             0
+design_maturity_pct                 0
+estimate_uncertainty_pct            0
+material_price_risk_1_to_5          0
+planned_material_share_pct          0
+planned_labor_share_pct             0
+planned_equipment_share_pct         0
+contingency_pct                     0
+contractor_experience_years         0
+contractor_prior_performance_pct    0
+supplier_count_at_start             0
+procurement_lead_time_days          0
+labor_availability_pct              0
+planned_peak_crew_size              0
+permit_readiness_pct                0
+baseline_material_inflation_pct     0
+planned_weather_buffer_days         0
+actual_duration_days                0
+schedule_variance_days              1
+change_orders_after_start           2
+rework_pct_at_close                 0
+actual_cost_inr                     1
+cost_variance_inr                   7
+cost_overrun_pct                    0
