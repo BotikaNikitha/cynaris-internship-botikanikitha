@@ -78,3 +78,12 @@ rework_pct_at_close                 0
 actual_cost_inr                     1
 cost_variance_inr                   7
 cost_overrun_pct                    0
+
+FINAL DATA QUALITY SUMMARY
+
+Original missing values: 30
+Missing values after cleaning: 0
+Duplicate records: 0
+Cleaned dataset: 150 records and 40 columns
+
+STATUS: Data cleaning completed successfully.

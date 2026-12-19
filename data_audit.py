@@ -206,8 +206,8 @@ sns.heatmap(
 
 plt.title("Correlation Heatmap")
 plt.tight_layout()
+plt.savefig("correlation_heatmap.png", dpi=300, bbox_inches="tight")
 plt.show()
-
 # FINAL COST OVERRUN REGRESSION MODEL
 
 print("\n--- FINAL REGRESSION MODEL ---")
@@ -294,54 +294,35 @@ plt.savefig("regression_coefficients.png")
 plt.show()
 
 print("Regression coefficient graph saved successfully!")
-# REGRESSION COEFFICIENT VISUALIZATION
 
-coefficients = pd.Series(
-    model.coef_,
-    index=features
-)
-
-plt.figure(figsize=(9, 5))
-
-coefficients.sort_values().plot(
-    kind='barh'
-)
-
-plt.xlabel("Regression Coefficient")
-plt.ylabel("Predictors")
-plt.title("Regression Coefficients of Cost Overrun Predictors")
-
-plt.tight_layout()
-plt.savefig("regression_coefficients.png")
-plt.show()
-
-print("Regression coefficient graph saved successfully!")
 # RISK FLAGS
 
 risk_df = cleaned_df.copy()
 
 risk_df['risk_flag'] = 'Low Risk'
 
-risk_df.loc[
+# Medium risk conditions
+medium_mask = (
+    (risk_df['estimate_uncertainty_pct'] >= 20) |
+    (risk_df['contractor_prior_performance_pct'] < 60)
+)
+
+# High risk conditions
+high_mask = (
     (risk_df['material_price_risk_1_to_5'] >= 4) |
     (risk_df['site_ground_risk_1_to_5'] >= 4) |
-    (risk_df['complexity_score_1_to_5'] >= 4),
-    'risk_flag'
-] = 'High Risk'
+    (risk_df['complexity_score_1_to_5'] >= 4)
+)
 
-risk_df.loc[
-    (risk_df['estimate_uncertainty_pct'] >= 20) |
-    (risk_df['contractor_prior_performance_pct'] < 60),
-    'risk_flag'
-] = 'Medium Risk'
+# Assign risk levels
+risk_df.loc[medium_mask, 'risk_flag'] = 'Medium Risk'
+risk_df.loc[high_mask, 'risk_flag'] = 'High Risk'
 
-print("\nPROJECT RISK FLAGS")
-print(risk_df[['project_id', 'risk_flag']].head(10))
+# Save risk report
+risk_df.to_excel("project_risk_flags_new.xlsx", index=False)
 
-risk_df.to_excel('project_risk_flags_new.xlsx', index=False)
-
-print("Risk flags saved successfully!")
-print("\nRisk flags saved successfully!")
+print("Risk flags generated successfully!")
+print(risk_df['risk_flag'].value_counts())
 
 print("\n--- DATASET VERIFICATION ---")
 
@@ -392,6 +373,21 @@ top_five = correlations.loc[
 
 print("\nTop Five Pre-Project Predictors:")
 print(top_five)
+# TOP FIVE PREDICTORS GRAPH
+
+plt.figure(figsize=(9, 5))
+
+top_five.sort_values().plot(kind='barh')
+
+plt.xlabel("Correlation with Cost Overrun")
+plt.ylabel("Predictors")
+plt.title("Top Five Pre-Project Predictors")
+
+plt.tight_layout()
+plt.savefig("top_five_correlation.png", dpi=300)
+plt.show()
+
+print("Top five correlation graph saved successfully!")
 
 # Save results
 top_five.to_excel('top_five_preproject_predictors.xlsx')

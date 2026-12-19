@@ -2,21 +2,45 @@ DATA ANALYTICS INTERNSHIP
 WEEK 1 – TASK 2
 DATA CLEANING AND STANDARDISATION REPORT
 
-1. Created a copy of the original dataset.
+1. DATASET OVERVIEW
 
-2. Checked missing values and handled them using median for numerical columns and mode for text columns.
+The original construction dataset contains 150 project records and 40 columns.
 
-3. Checked duplicate records and removed duplicates.
+2. DATA CLEANING ACTIVITIES
 
-4. Standardised column names into lowercase with underscores.
+3. Created a copy of the original dataset.
 
-5. Checked and converted important columns into numeric data types.
+4. Checked missing values and handled them using median for numerical columns and mode for text columns.
 
-6. Checked outliers using the IQR method.
+5. Checked duplicate records and removed duplicates.
 
-7. Saved the cleaned dataset as:
-cleaned_construction_dataset.xlsx
+6. Standardised column names into lowercase with underscores.
 
-CONCLUSION:
-The dataset was cleaned and standardised.
-The cleaned dataset is ready for further data analysis.
+7. Checked and converted important columns into numeric data types.
+
+8. Checked outliers using the IQR method.
+
+9. BEFORE AND AFTER SUMMARY
+
+Before Cleaning:
+
+- Dataset records: 150
+- Dataset columns: 40
+- Missing values: Checked
+- Duplicate records: Checked
+
+After Cleaning:
+
+- Missing values: 0
+- Duplicate records: 0
+- Column names: Standardised
+- Data types: Checked and converted where required
+
+4. OUTPUT
+
+Cleaned dataset saved as:
+cleaned_construction_dataset_new.xlsx
+
+5. CONCLUSION
+
+The construction project dataset was cleaned and standardised using Python. Missing values and duplicate records were handled successfully. The cleaned dataset is ready for further data analysis.
