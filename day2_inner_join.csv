@@ -1,0 +1,13 @@
+id,product,region,amount,quantity
+1,Laptop,North,85000.0,2
+2,Phone,South,45000.0,5
+3,Tablet,East,32000.0,3
+4,Laptop,West,85000.0,1
+5,Phone,North,45000.0,4
+6,Headphones,South,8000.0,10
+7,Tablet,North,32000.0,2
+8,Laptop,East,85000.0,3
+9,Phone,West,45000.0,6
+10,Headphones,East,8000.0,8
+11,Tablet,South,32000.0,1
+12,Laptop,South,85000.0,2
