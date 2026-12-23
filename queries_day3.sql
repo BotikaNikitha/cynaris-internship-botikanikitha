@@ -44,3 +44,18 @@ GROUP BY month;
 SELECT product, region, amount,
        SUM(amount) OVER (PARTITION BY region) AS region_total
 FROM sales;
+
+-- 11. TOP 10 PRODUCTS BY SALES QUANTITY
+SELECT product, SUM(quantity) AS total_quantity
+FROM sales
+GROUP BY product
+ORDER BY total_quantity DESC
+LIMIT 10;
+
+-- 12. MONTHLY REVENUE COMPARISON
+SELECT
+    strftime('%Y-%m', sale_date) AS month,
+    SUM(amount) AS monthly_revenue
+FROM sales
+GROUP BY month
+ORDER BY month;
