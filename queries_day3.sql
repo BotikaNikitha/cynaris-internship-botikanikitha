@@ -59,3 +59,19 @@ SELECT
 FROM sales
 GROUP BY month
 ORDER BY month;
+
+-- 13. MONTH-OVER-MONTH REVENUE GROWTH
+WITH monthly_revenue AS (
+    SELECT
+        strftime('%Y-%m', sale_date) AS month,
+        SUM(amount) AS revenue
+    FROM sales
+    GROUP BY month
+)
+SELECT
+    month,
+    revenue,
+    LAG(revenue) OVER (ORDER BY month) AS previous_month_revenue,
+    revenue - LAG(revenue) OVER (ORDER BY month) AS revenue_change
+FROM monthly_revenue
+ORDER BY month;
