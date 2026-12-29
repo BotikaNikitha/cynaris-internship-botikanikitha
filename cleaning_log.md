@@ -30,3 +30,30 @@ Python, Pandas, NumPy, VS Code.
 
 ### 6. Conclusion
 The cleaning process improved dataset consistency and prepared the data for further analysis.
+
+7. CIA AI Tutor – Time Series Missing Values
+
+Key Learning
+
+Time-series data must be cleaned while preserving chronological order.
+
+Best strategies:
+
+1. Linear Interpolation: Estimates missing values between known observations.
+2. Time Interpolation: Considers actual time intervals between observations.
+3. Forward Fill: Uses the previous known value for short gaps.
+4. Seasonal Methods: Useful when data follows seasonal patterns.
+5. Deletion: Can be considered when missing data is excessive and cannot be reliably estimated.
+
+Important Points
+
+- Never shuffle time-series observations before processing.
+- Avoid blindly using global mean or median.
+- Choose an imputation method based on the data pattern.
+- Document the reason for selecting each method.
+
+Conclusion
+
+Time-aware interpolation is a useful starting method for many time-series datasets. The method should be selected based on trend, seasonality, and gap length.
+
+Tools: Python, Pandas.
